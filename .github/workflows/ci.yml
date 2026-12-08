@@ -14,8 +14,13 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
+          cache: npm
 
-      - run: npm ci
+      # --frozen-lockfile is implied by `npm ci`. It fails fast if
+      # package.json and package-lock.json have drifted apart, which is a much
+      # clearer error than a mysterious install failure two steps later.
+      - name: Install dependencies
+        run: npm ci
 
       - name: Build single-file bundle
         run: npm run build
@@ -25,6 +30,13 @@ jobs:
       - name: Verify the bundle is fully offline
         run: npm run audit
 
+      - name: Upload the single-file build
+        uses: actions/upload-artifact@v4
+        with:
+          name: solar-system-3d
+          path: Solar System 3D.html
+          if-no-files-found: error
+
   browser-test:
     runs-on: ubuntu-latest
     steps:
@@ -33,11 +45,14 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
+          cache: npm
 
-      - run: npm ci
+      - name: Install dependencies
+        run: npm ci
 
-      # Headless Chrome on the runner, software WebGL. No GPU needed, but it is
-      # slow: expect a few minutes.
+      # ubuntu-latest ships Google Chrome at a stable path, so the detection in
+      # chrome.mjs finds it without help. Set CHROME_PATH anyway so the job does
+      # not silently depend on that staying true.
       - name: Run headless smoke test
         run: npm test
         env:
