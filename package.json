@@ -1,0 +1,31 @@
+{
+  "name": "solar-system-3d",
+  "version": "1.0.0",
+  "description": "An accurate, fully offline, single-file 3D solar system simulation built with three.js",
+  "type": "module",
+  "license": "MIT",
+  "author": "Danial Ahmad",
+  "keywords": [
+    "solar-system",
+    "astronomy",
+    "orrery",
+    "threejs",
+    "webgl",
+    "simulation",
+    "ephemeris",
+    "offline"
+  ],
+  "scripts": {
+    "build": "node build.mjs",
+    "audit": "node audit.mjs",
+    "test": "node build.mjs && node audit.mjs && node test.mjs",
+    "shots": "node build.mjs && node shots.mjs"
+  },
+  "dependencies": {
+    "esbuild": "^0.28.2",
+    "three": "^0.160.0"
+  },
+  "devDependencies": {
+    "puppeteer-core": "^26.0.0"
+  }
+}

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Solar System — Interactive 3D</title>
+<style>
+/*__CSS__*/
+</style>
+</head>
+<body>
+<div id="loader">
+  <h1>SOLAR SYSTEM</h1>
+  <div class="bar"><i id="lbar"></i></div>
+  <div class="status" id="lstatus">INITIALISING</div>
+</div>
+
+<button class="ctl glass" id="bShowHud">☰ HUD</button>
+
+<div id="hud" class="glass">
+  <h2><span>NAVIGATOR</span><button class="ctl mini" id="bHideHud">Hide</button></h2>
+  <div id="nav"></div>
+
+  <h2>VIEW</h2>
+  <div class="view-grid">
+    <button class="ctl on" id="tOrbits" title="O">Orbits</button>
+    <button class="ctl on" id="tLabels" title="L">Labels</button>
+    <button class="ctl on" id="tBelts" title="B">Belts</button>
+    <button class="ctl" id="tGrid" title="G">Ecliptic Grid</button>
+  </div>
+
+  <h2>CAMERA</h2>
+  <div class="view-grid">
+    <button class="ctl on" id="tOrbitCam">Orbit &amp; Track</button>
+    <button class="ctl" id="tFly" title="F">Free Flight</button>
+  </div>
+
+  <h2>SCALE</h2>
+  <div class="view-grid">
+    <button class="ctl on" id="tExplore" title="T">Explore</button>
+    <button class="ctl" id="tTrue" title="T">True Scale</button>
+  </div>
+  <div class="note" id="scaleNote">Compressed orbits · enlarged bodies</div>
+
+  <h2>SYSTEM</h2>
+  <div class="view-grid">
+    <button class="ctl" id="bOverview">Overview</button>
+    <button class="ctl" id="bNow">Jump to Now</button>
+  </div>
+</div>
+
+<div id="info" class="glass"></div>
+<div id="labels"></div>
+<div id="flight"></div>
+<div id="hint">Click any body to focus · Drag to orbit · Scroll to zoom · F for Free Flight</div>
+
+<div id="ctrl" class="glass">
+  <button class="ctl" id="bPlay" title="Play / Pause (Space)">⏸</button>
+  <button class="ctl" id="bRev" title="Reverse time">⏪</button>
+  <select id="warp" title="Time speed">
+    <option value="1">Real time</option>
+    <option value="60">1 min / s</option>
+    <option value="3600">1 hour / s</option>
+    <option value="86400" selected>1 day / s</option>
+    <option value="604800">1 week / s</option>
+    <option value="2629800">1 month / s</option>
+    <option value="31557600">1 year / s</option>
+    <option value="315576000">10 years / s</option>
+  </select>
+  <div id="date">—</div>
+</div>
+
+<div id="status" class="glass">
+  <span id="modeTxt">ORBIT MODE</span>
+  <span class="sep"></span>
+  <span><b id="fps">—</b> FPS</span>
+</div>
+
+<script>
+/*__JS__*/
+</script>
+</body>
+</html>

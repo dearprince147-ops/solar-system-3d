@@ -1,0 +1,44 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - run: npm ci
+
+      - name: Build single-file bundle
+        run: npm run build
+
+      # Cheap and browser-free: fails if anyone reintroduces a CDN script, a web
+      # font, or a runtime fetch, which would silently break offline use.
+      - name: Verify the bundle is fully offline
+        run: npm run audit
+
+  browser-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - run: npm ci
+
+      # Headless Chrome on the runner, software WebGL. No GPU needed, but it is
+      # slow: expect a few minutes.
+      - name: Run headless smoke test
+        run: npm test
+        env:
+          CHROME_PATH: /usr/bin/google-chrome

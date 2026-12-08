@@ -1,0 +1,21 @@
+# dependencies
+node_modules/
+
+# generated screenshot output
+_shots/
+
+# OS cruft
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# editor / tooling
+.vscode/
+.idea/
+*.swp
+*.log
+npm-debug.log*
+
+# local env
+.env
+.env.*
